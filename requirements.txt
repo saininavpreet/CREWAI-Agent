@@ -1,0 +1,9 @@
+crewai
+crewai-tools
+openai
+requests
+beautifulsoup4
+pillow
+tqdm
+pandas
+

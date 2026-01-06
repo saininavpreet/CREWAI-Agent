@@ -1,38 +1,34 @@
-# =====================================
-# STEP 6: INPUT INTAKE & VALIDATION
-# =====================================
 
-base_keywords = [
-    "mechanical symbols",
-    "engineering drawings",
-    "symbols"
+from utils.validators import clean_keywords
+
+
+
+# STEP 1: Input Intake & Validation
+raw_keywords = [
+    "Mechanical Symbols",
+    "engineering drawings ",
+    "symbols",
+    "animals",
+    "flowers"
 ]
 
-print("Base Keywords:")
-print(base_keywords)
+clean_keywords_list = clean_keywords(raw_keywords)
 
+print("Clean Keywords:")
+print(clean_keywords_list)
 
-# =====================================
-# STEP 7: AI KEYWORD EXPANSION (MOCK)
-# =====================================
-# NOTE: LLM quota issue ki wajah se
-# mock expansion use kar rahe hain
+ 
+#  step 2
+from data.expanded_keywords import EXPANDED_KEYWORDS
 
-expanded_keywords = [
-    "hydraulic symbols",
-    "pneumatic symbols",
-    "welding symbols engineering drawing",
-    "electrical schematic symbols",
-    "bearing symbols mechanical drawing",
-    "valve symbols P&ID",
-    "pump symbols engineering",
-    "GD&T symbols",
-    "mechanical fastener symbols",
-    "ISO mechanical symbols"
-]
+expanded_keywords = EXPANDED_KEYWORDS
+
 
 print("\nExpanded Keywords (Mock):")
 print(expanded_keywords)
+
+
+
 
 
 # =====================================
@@ -51,19 +47,38 @@ for kw in expanded_keywords:
 print(f"\nTotal image records collected: {len(all_image_records)}")
 
 
+
+
 # =====================================
-# STEP 9: SAVE IMAGE URLs TO FILE
+# STEP 4: REMOVE DUPLICATE IMAGE URLS
 # =====================================
 
-output_file = "image_urls.txt"
 
-with open(output_file, "w", encoding="utf-8") as f:
-    for record in all_image_records:
-        # record ek dict hai: {"image_url": ..., "source_url": ...}
+seen_urls = set()
+unique_image_records = []
+
+for record in all_image_records:
+    url = record.get("image_url")
+    if url and url not in seen_urls:
+        seen_urls.add(url)
+        unique_image_records.append(record)
+
+print(f"Unique image records: {len(unique_image_records)}")
+
+# =====================================
+# STEP 5: SAVE URLS TO FILE (FIXED)
+# =====================================
+
+# =====================================
+# STEP: SAVE IMAGE URLS (CORRECT)
+# =====================================
+
+with open("image_urls.txt", "w", encoding="utf-8") as f:
+    for record in unique_image_records:
         f.write(record["image_url"] + "\n")
 
-print("\nimage_urls.txt file created successfully")
-print(f"Total URLs saved: {len(all_image_records)}")
+print("image_urls.txt file created successfully")
+print(f"Total URLs saved: {len(unique_image_records)}")
 
 
 # =====================================
